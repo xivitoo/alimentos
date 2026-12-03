@@ -1,0 +1,6 @@
+{
+  "name": "Alimentos by XivIoT",
+  "description": "Escáner de códigos de barras para supermercado con alertas instantáneas de alérgenos, Nutri-Score, NOVA e historial 100% offline.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
