@@ -41,6 +41,7 @@ import {HistoryView} from './components/HistoryView';
 import {AllergenProfileView} from './components/AllergenProfileView';
 import {PWAInstallControl} from './components/PWAInstallControl';
 import {KofiFloatingPrompt, KofiFooterButton} from './components/KofiSupport';
+import {SuiteBackButton} from './components/SuiteBackButton';
 
 interface LookupFeedback {
   type: 'not_found' | 'offline_miss' | 'error';
@@ -236,9 +237,12 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#fafafa] dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-50">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-80 xl:w-[340px] lg:fixed lg:inset-y-0 lg:left-0 border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] p-6 z-20">
-        <div className="shrink-0">
-          <BrandMark />
+      <aside className="hidden lg:flex lg:flex-col lg:w-[376px] xl:w-[392px] lg:fixed lg:inset-y-0 lg:left-0 border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] p-5 xl:p-6 z-20">
+        <div className="flex items-center justify-between gap-2.5 shrink-0">
+          <div className="min-w-0 flex-1">
+            <BrandMark compact />
+          </div>
+          <SuiteBackButton />
         </div>
 
         <div className="mt-6 shrink-0">
@@ -334,13 +338,18 @@ export default function App() {
       </aside>
 
       {/* Mobile Compact Header */}
-      <header className="lg:hidden sticky top-0 z-30 h-[52px] px-3 border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-md flex items-center justify-between gap-2">
-        <BrandMark compact />
+      <header className="lg:hidden sticky top-0 z-30 px-3 py-1.5 border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-md space-y-1">
+        <div className="flex items-center justify-between gap-2 min-h-[38px]">
+          <div className="min-w-0 flex-1">
+            <BrandMark compact />
+          </div>
+          <SuiteBackButton compact />
+        </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center justify-between gap-2 min-h-[44px]">
           <span
             aria-label={isOnline ? 'Estado: Online' : 'Estado: Offline'}
-            className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 ${
+            className={`inline-flex items-center gap-1 text-xs font-semibold ${
               isOnline
                 ? 'text-emerald-700 dark:text-emerald-400'
                 : 'text-amber-700 dark:text-amber-400'
@@ -350,21 +359,23 @@ export default function App() {
             <span>{isOnline ? 'Online' : 'Offline'}</span>
           </span>
 
-          <PWAInstallControl compact />
+          <div className="flex items-center gap-1.5 shrink-0">
+            <PWAInstallControl compact />
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-          >
-            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              className="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 lg:pl-80 xl:pl-[340px] flex flex-col min-h-screen">
+      <div className="flex-1 min-w-0 lg:pl-[376px] xl:pl-[392px] flex flex-col min-h-screen">
         {/* Desktop Top Utility Bar */}
         <div className="hidden lg:flex items-center justify-between gap-4 px-8 py-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717]">
           <div className="flex items-center gap-2 text-xs font-semibold">

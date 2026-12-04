@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Download, Share, PlusSquare, X} from 'lucide-react';
 import {usePWAInstall} from '../hooks/usePWAInstall';
+import {SuiteBackButton} from './SuiteBackButton';
 
 interface PWAInstallControlProps {
   compact?: boolean;
@@ -85,13 +86,16 @@ export const PWAInstallControl: React.FC<PWAInstallControlProps> = ({compact = f
               </li>
             </ol>
 
-            <button
-              type="button"
-              onClick={() => setShowIOSModal(false)}
-              className="mt-5 w-full min-h-[44px] rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-sm font-semibold hover:opacity-90 transition-opacity"
-            >
-              Entendido
-            </button>
+            <div className="mt-5 flex items-center justify-between gap-2.5">
+              <SuiteBackButton />
+              <button
+                type="button"
+                onClick={() => setShowIOSModal(false)}
+                className="flex-1 min-h-[44px] rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-sm font-semibold hover:opacity-90 transition-opacity"
+              >
+                Entendido
+              </button>
+            </div>
           </div>
         </div>
       )}
